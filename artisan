@@ -1,0 +1,9 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use FindBin;
+use lib "$FindBin::Bin/lib";
+use Illuminate::Console;
+
+my $app = do "$FindBin::Bin/bootstrap/app.pl" or die $@ || "Cannot load bootstrap/app.pl: $!\n";
+exit Illuminate::Console->run($app, @ARGV);
